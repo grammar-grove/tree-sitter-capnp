@@ -21,7 +21,7 @@
 (custom_type (type_identifier) @reference)
 (custom_type
   (generics
-    (generic_parameters 
+    (generic_parameters
       (generic_identifier) @reference)))
 
 (annotation_definition_identifier) @definition

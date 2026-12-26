@@ -1,13 +1,46 @@
 # tree-sitter-capnp
 
-[![Build Status](https://github.com/amaanq/tree-sitter-capnp/actions/workflows/ci.yml/badge.svg)](https://github.com/amaanq/tree-sitter-capnp/actions/workflows/ci.yml)
-[![Discord](https://img.shields.io/discord/1063097320771698699?logo=discord)](https://discord.gg/w7nTvsVJhm)
+[![CI](https://github.com/grammar-grove/tree-sitter-capnp/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-capnp/actions/workflows/ci.yml)
 
-Cap'n Proto grammar for [tree-sitter](https://github.com/tree-sitter/tree-sitter)
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Cap'n Proto, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-Adapted from [the official schema](https://capnproto.org/language.html)
+## Origin
 
-With a proper colorscheme, you can have highlights looking as
-good as this for Cap'n Proto now!
+Forked from [tree-sitter-grammars/tree-sitter-capnp](https://github.com/tree-sitter-grammars/tree-sitter-capnp) and detached from its fork network. Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-![GIF of highlights](https://user-images.githubusercontent.com/29718261/214036418-2721f046-7cb1-427c-b203-a3d6cac167a7.gif)
+## Use
+
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
+
+## Known limitations
+
+Some valid schemas do not parse:
+
+- A leading-dot name such as `.foo` outside a struct literal.
+- `const`, `using` and `annotation` inside an `interface`.
+- An `interface` that extends more than one interface.
+- A `;` or a backslash that is literal text inside a block text line.
+- A field typed by an `import` that also has a default value or an annotation.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
+
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[MIT](LICENSE), with the upstream authors' copyright retained. The test corpus follows Cap'n Proto's test schemas, MIT, Copyright Sandstorm Development Group, Inc. and contributors.

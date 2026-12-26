@@ -1904,3 +1904,26 @@ struct TestCycleBWithCaps {
       (field_type
         (custom_type
           (type_identifier))))))
+
+===================================
+Test a using alias of an import member
+===================================
+
+using Foo = import "foo.capnp".Foo;
+using Baz = import "foo.capnp".Bar.Baz;
+
+---
+
+(message
+  (using_directive
+    (import_using
+      (type_identifier)
+      (import_path
+        (string_fragment))
+      (type_identifier)))
+  (using_directive
+    (import_using
+      (type_identifier)
+      (import_path
+        (string_fragment))
+      (type_identifier))))
