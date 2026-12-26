@@ -23,7 +23,7 @@ Some valid schemas do not parse:
 - A leading-dot name such as `.foo` outside a struct literal.
 - `const`, `using` and `annotation` inside an `interface`.
 - An `interface` that extends more than one interface.
-- A `;` or a backslash that is literal text inside a block text line.
+- A `;` that is literal text inside a block text line.
 - A field typed by an `import` that also has a default value or an annotation.
 
 ## Develop
